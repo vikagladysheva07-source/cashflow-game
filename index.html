@@ -1,0 +1,678 @@
+﻿<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#040706">
+<title>Cashflow. Свой ход — игра в Чебоксарах и Казани</title>
+<meta name="description" content="Настольная игра о личных деньгах в группе до шести человек. Чебоксары и Казань, участие 1 500 ₽.">
+<meta property="og:title" content="Cashflow. Свой ход">
+<meta property="og:description" content="Игра о личных деньгах. Чебоксары и Казань, 6 мест в группе.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#040706;--text:#ecf3ef;--mute:#8fa39a;--dim:#5d6f67;
+  --em:#1fa77a;--em-hi:#4fe0a8;
+  --line:rgba(120,230,185,.10);--line-hi:rgba(79,224,168,.38);
+  --glass:linear-gradient(160deg,rgba(28,64,50,.30),rgba(10,20,16,.55));
+  --mono:Manrope,system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-variant-numeric:tabular-nums;background:var(--bg);color:var(--text);font:400 15px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.wrap{max-width:1120px;margin:0 auto;padding:0 20px}
+section{padding:88px 0;position:relative}
+@media(max-width:700px){section{padding:64px 0}}
+h1{font-size:clamp(34px,5.4vw,54px);line-height:1.08;font-weight:600;letter-spacing:-.03em;text-wrap:balance}
+h2{font-size:clamp(24px,2.8vw,30px);line-height:1.2;font-weight:600;letter-spacing:-.02em;text-wrap:balance}
+h3{font-size:17px;line-height:1.35;font-weight:600;text-wrap:balance}
+p,li{text-wrap:pretty}
+.acc{background:linear-gradient(100deg,#7ff0c3,#1fa77a 70%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mute{color:var(--mute)}
+.tag{display:inline-flex;align-items:center;gap:10px;font:500 13.5px var(--mono);color:var(--mute);margin-bottom:18px}
+.tag:before{content:"";width:22px;height:1px;background:var(--em-hi);box-shadow:0 0 8px var(--em-hi)}
+.head{display:grid;gap:14px;margin-bottom:40px}
+@media(min-width:860px){.head{grid-template-columns:1fr 1fr;align-items:end}.head>p{justify-self:end;max-width:30em}}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:48px;padding:0 24px;border-radius:999px;font:600 15px Manrope,sans-serif;color:var(--text);text-decoration:none;cursor:pointer;border:1px solid var(--line-hi);background:linear-gradient(180deg,#0f5e45,#083a2b);box-shadow:inset 0 1px 0 rgba(255,255,255,.12),0 0 30px rgba(31,167,122,.25);transition:box-shadow .25s,transform .25s}
+.btn:hover{box-shadow:inset 0 1px 0 rgba(255,255,255,.16),0 0 44px rgba(79,224,168,.40);transform:translateY(-1px)}
+.btn.ghost{background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.16);box-shadow:none}
+.btn svg{width:16px;height:16px}
+:focus-visible{outline:2px solid var(--em-hi);outline-offset:3px}
+
+.glass{background:var(--glass);border:1px solid var(--line);border-radius:22px;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);position:relative;overflow:hidden}
+.glass:before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:radial-gradient(120% 60% at 0 0,rgba(79,224,168,.10),transparent 60%)}
+
+nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(4,7,6,.6);border-bottom:1px solid rgba(255,255,255,.04)}
+nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
+.logo{display:flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap;color:inherit;text-decoration:none}
+.logo i{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--em-hi);box-shadow:0 0 14px rgba(79,224,168,.5),inset 0 0 8px rgba(79,224,168,.4);position:relative}
+.logo i:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--em-hi)}
+.links{display:none;gap:26px;font-size:14px}
+.links a{color:var(--mute);text-decoration:none}.links a:hover{color:var(--text)}
+@media(min-width:900px){.links{display:flex}}
+nav .btn{min-height:40px;padding:0 18px;font-size:14px}
+
+.hero{padding:40px 0 72px;overflow:hidden}
+.aurora{position:absolute;inset:-20% -10% auto;height:900px;pointer-events:none;z-index:-1;-webkit-mask-image:linear-gradient(180deg,#000 45%,transparent 92%);mask-image:linear-gradient(180deg,#000 45%,transparent 92%);background:radial-gradient(40% 40% at 70% 35%,rgba(31,167,122,.28),transparent 70%),radial-gradient(30% 30% at 20% 10%,rgba(31,167,122,.12),transparent 70%)}
+.rays{-webkit-mask-image:linear-gradient(180deg,#000 30%,transparent 85%);mask-image:linear-gradient(180deg,#000 30%,transparent 85%);position:absolute;top:-200px;left:50%;width:1400px;height:900px;transform:translateX(-30%);pointer-events:none;z-index:-1;opacity:.5;background:conic-gradient(from 200deg at 50% 0,transparent 0deg,rgba(79,224,168,.10) 8deg,transparent 16deg,rgba(79,224,168,.06) 26deg,transparent 34deg,rgba(79,224,168,.09) 46deg,transparent 58deg);filter:blur(18px);animation:rays 14s ease-in-out infinite alternate}
+@keyframes rays{to{transform:translateX(-36%) rotate(4deg)}}
+.hero-grid{display:grid;gap:30px;align-items:center}
+@media(min-width:960px){.hero-grid{grid-template-columns:1fr 1.05fr}}
+.hero h1{margin-bottom:20px}
+.hero .lead{color:var(--mute);max-width:30em;margin-bottom:26px}
+.cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
+.facts{display:flex;gap:26px;flex-wrap:wrap}
+.facts b{display:block;font:500 24px var(--mono);letter-spacing:-.02em;white-space:nowrap}
+.facts span{font-size:12.5px;color:var(--mute)}
+.facts div{border-top:1px solid var(--line-hi);padding-top:10px;min-width:84px}
+
+.stage{position:relative;height:460px;perspective:1100px}
+@media(max-width:600px){.stage{height:370px}}
+.board{position:absolute;left:50%;top:50%;width:400px;height:400px;margin:-200px 0 0 -200px;transform:rotateX(56deg) rotateZ(-32deg)}
+@media(max-width:600px){.board{transform:scale(.78) rotateX(56deg) rotateZ(-32deg)}}
+.board svg{width:100%;height:100%;overflow:visible}
+.float{position:absolute;padding:14px 16px;border-radius:16px;z-index:2;animation:bob 6s ease-in-out infinite}
+@keyframes bob{50%{transform:translateY(-10px)}}
+.ev{left:0;top:18px;width:214px}
+.float small{display:block;font:500 12.5px var(--mono);color:var(--mute);margin-bottom:6px}
+.ev b{display:block;font-size:15px}
+.ev span{display:block;font-size:13px;color:var(--mute)}
+.pg{right:0;bottom:22px;width:228px;animation-delay:-3s}
+.bar{height:6px;border-radius:9px;background:rgba(255,255,255,.07);overflow:hidden;margin:10px 0 6px}
+.bar i{display:block;height:100%;width:0;border-radius:inherit;background:linear-gradient(90deg,#0f7a58,#4fe0a8);box-shadow:0 0 12px #4fe0a8;transition:width .8s cubic-bezier(.3,.7,.2,1)}
+.pg b{font:500 13px var(--mono)}
+.die{position:absolute;right:16%;top:6px;width:58px;height:58px;border-radius:14px;z-index:3;display:grid;grid-template:repeat(3,1fr)/repeat(3,1fr);padding:10px;gap:2px}
+.die i{width:8px;height:8px;border-radius:50%;background:var(--em-hi);box-shadow:0 0 8px var(--em-hi);place-self:center;opacity:0;transition:opacity .15s}
+.die.roll{animation:roll .55s ease}
+@keyframes roll{40%{transform:rotate(200deg) scale(.86)}100%{transform:rotate(360deg)}}
+@media(max-width:600px){.ev{width:176px;top:0;padding:12px 14px}.pg{width:184px;bottom:4px;padding:12px 14px}.die{right:4%;top:2px}}
+
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;-webkit-mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent);mask-image:linear-gradient(90deg,transparent,#000 12%,#000 88%,transparent)}
+.marq div{display:flex;gap:44px;width:max-content;animation:mq 38s linear infinite;font:500 13px var(--mono);color:var(--mute)}
+.marq span{display:flex;align-items:center;gap:44px;white-space:nowrap}
+.marq span:after{content:"";width:6px;height:6px;border-radius:50%;background:var(--em);box-shadow:0 0 10px var(--em-hi)}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+.bento{display:grid;gap:16px}
+@media(min-width:900px){.bento{grid-template-columns:repeat(6,1fr)}.b-a{grid-column:span 4}.b-b{grid-column:span 2;grid-row:span 2}.b-c{grid-column:span 2}.b-d{grid-column:span 2}}
+.bento .glass{padding:26px}
+.bento h3{margin-bottom:6px}
+.bento p{font-size:14px;color:var(--mute)}
+.rings{display:grid;gap:14px;margin-top:22px}
+@media(min-width:620px){.rings{grid-template-columns:1fr 1fr}}
+.ring{border:1px solid var(--line);border-radius:16px;padding:18px;background:rgba(0,0,0,.25)}
+.ring .n{font:500 12px var(--mono);color:var(--em-hi);margin-bottom:8px}
+.calc label{display:flex;justify-content:space-between;font-size:13.5px;margin:16px 0 6px;color:var(--mute)}
+.calc label b{color:var(--text);font:500 13.5px var(--mono)}
+input[type=range]{-webkit-appearance:none;appearance:none;width:100%;height:28px;background:transparent;cursor:pointer}
+input[type=range]::-webkit-slider-runnable-track{height:4px;border-radius:9px;background:linear-gradient(90deg,var(--em) var(--p,30%),rgba(255,255,255,.1) var(--p,30%))}
+input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:22px;height:22px;margin-top:-9px;border-radius:50%;background:#dff8ec;border:4px solid var(--em);box-shadow:0 0 14px var(--em-hi)}
+input[type=range]::-moz-range-track{height:4px;border-radius:9px;background:rgba(255,255,255,.1)}
+input[type=range]::-moz-range-progress{height:4px;border-radius:9px;background:var(--em)}
+input[type=range]::-moz-range-thumb{width:16px;height:16px;border-radius:50%;background:#dff8ec;border:4px solid var(--em)}
+.gauge{position:relative;width:190px;height:190px;margin:22px auto 6px}
+.gauge svg{width:100%;height:100%;transform:rotate(-90deg)}
+.gauge circle{fill:none;stroke-width:16;stroke-linecap:round}
+.gauge .val{stroke:url(#gg);filter:drop-shadow(0 0 8px rgba(79,224,168,.6));transition:stroke-dashoffset .6s cubic-bezier(.3,.7,.2,1)}
+.gauge div{position:absolute;inset:0;display:grid;place-content:center;text-align:center}
+.gauge b{font:500 40px var(--mono);letter-spacing:-.03em;line-height:1}
+.gauge span{font-size:12.5px;color:var(--mute);margin-top:6px}
+.note{font-size:12.5px;color:var(--dim)!important;margin-top:12px}
+.seats{position:relative;height:140px;margin-top:16px}
+.seats .tbl{position:absolute;left:50%;top:50%;width:120px;height:62px;margin:-31px 0 0 -60px;border-radius:14px;border:1px solid var(--line-hi);background:rgba(31,167,122,.08);box-shadow:0 0 30px rgba(31,167,122,.15)}
+.seats i{position:absolute;width:22px;height:22px;border-radius:50%;border:1.5px solid var(--em-hi);background:rgba(79,224,168,.12);box-shadow:0 0 10px rgba(79,224,168,.35)}
+.big{font:500 44px var(--mono)!important;color:var(--text)!important;letter-spacing:-.03em;line-height:1;margin:16px 0 10px}
+
+.rules{display:grid;gap:14px}
+@media(min-width:760px){.rules{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:520px) and (max-width:759px){.rules{grid-template-columns:1fr 1fr}}
+.rule{padding:24px 4px 8px;border-top:1px solid var(--line-hi)}
+.rule .d{font:400 64px var(--mono);line-height:1;letter-spacing:-.05em;color:transparent;-webkit-text-stroke:1px rgba(79,224,168,.55);margin-bottom:22px;transition:color .6s,text-shadow .6s}
+.rule.in .d{color:rgba(79,224,168,.14);text-shadow:0 0 24px rgba(79,224,168,.35)}
+.rule p{font-size:14px;color:var(--mute);margin-top:6px}
+
+.deck{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+@media(min-width:900px){.deck{grid-template-columns:repeat(3,1fr);gap:20px}}
+.fc{perspective:900px;height:230px;cursor:pointer}
+.fc .fl{width:100%;height:100%;animation:bob 7s ease-in-out infinite}
+.fc:nth-child(2n) .fl{animation-delay:-2.3s}.fc:nth-child(3n) .fl{animation-delay:-4.6s}
+@media(min-width:900px){.fc{height:250px}}
+.fc .in{position:relative;width:100%;height:100%;transition:transform .8s cubic-bezier(.3,.7,.2,1);transform-style:preserve-3d}
+.fc.on .in{transform:rotateY(180deg)}
+@media(hover:hover){.fc:hover .in{transform:rotateY(180deg)}}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:20px;padding:18px;display:flex;flex-direction:column;justify-content:space-between;border:1px solid var(--line-hi);overflow:hidden}
+.front{background:radial-gradient(90% 70% at 100% 0,rgba(79,224,168,.20),transparent 60%),linear-gradient(160deg,#0c2a20,#060d0a)}
+.front .k{font:500 12.5px var(--mono);color:var(--em-hi)}
+.front h3{font-size:19px}
+.front svg{width:44px;height:44px;stroke:var(--em-hi);fill:none;stroke-width:1.4;filter:drop-shadow(0 0 6px rgba(79,224,168,.6))}
+.front .hint{display:block;font-size:12px;color:var(--mute);margin-top:4px}
+.back{transform:rotateY(180deg);background:linear-gradient(160deg,#103b2d,#07130f);justify-content:flex-start;gap:10px}
+.back b{font-size:15px;line-height:1.35}
+.back p{font-size:13.5px;color:#b8cbc2;line-height:1.5}
+@media(max-width:420px){.face{padding:14px}.front h3{font-size:15.5px}.back p{font-size:12.5px}.back b{font-size:14px}.front svg{width:36px;height:36px}}
+
+.road{position:relative}
+.plane{border-radius:24px;border:1px solid var(--line);overflow:hidden;background:radial-gradient(60% 80% at 50% 50%,rgba(31,167,122,.16),transparent 70%),repeating-linear-gradient(0deg,rgba(120,230,185,.05) 0 1px,transparent 1px 44px),repeating-linear-gradient(90deg,rgba(120,230,185,.05) 0 1px,transparent 1px 44px),#050b09}
+@media(min-width:760px){.road{perspective:1200px}.plane{transform:rotateX(24deg);transform-origin:50% 100%;box-shadow:0 60px 80px -40px rgba(31,167,122,.25)}}
+.plane svg{display:block;width:100%;height:auto}
+.plane .rd-m{display:none}
+@media(max-width:759px){.plane .rd-d{display:none}.plane .rd-m{display:block}}
+.track{fill:none;stroke:#0d241c;stroke-width:34;stroke-linecap:round}
+.track2{fill:none;stroke:rgba(79,224,168,.20);stroke-width:38;stroke-linecap:round;opacity:.35}
+.dash{fill:none;stroke:rgba(255,255,255,.22);stroke-width:1.5;stroke-dasharray:6 10}
+.comet{fill:none;stroke:#bff8df;stroke-width:14;stroke-linecap:round;stroke-dasharray:70 930;animation:comet 7s linear infinite}
+.comet.glow{stroke:#4fe0a8;stroke-width:34;filter:url(#blur);opacity:.85}
+@keyframes comet{from{stroke-dashoffset:1000}to{stroke-dashoffset:0}}
+.ms circle.o{fill:#06120d;stroke:#4fe0a8;stroke-width:2}
+.ms circle.c{fill:#4fe0a8;animation:ping 7s linear infinite;transform-box:fill-box;transform-origin:center}
+@keyframes ping{0%,6%{opacity:1;transform:scale(1.5)}16%,100%{opacity:.35;transform:scale(1)}}
+.ms text{font:600 17px Manrope,sans-serif;fill:#ecf3ef}
+.ms text.t{font:500 13px Manrope,sans-serif;fill:#4fe0a8}
+.road-note{display:flex;align-items:center;gap:10px;justify-content:center;font-size:13px;color:var(--mute);margin-top:22px;text-align:center}
+.road-note:before{content:"";flex:none;width:8px;height:8px;border-radius:50%;background:var(--em-hi);box-shadow:0 0 10px var(--em-hi)}
+
+.two{display:grid;gap:16px}
+@media(min-width:800px){.two{grid-template-columns:1fr 1fr}}
+.two .glass{padding:28px}
+.two h3{margin-bottom:16px}
+ul{list-style:none}
+li{position:relative;padding:0 0 12px 26px;font-size:14.5px}
+li:before{content:"";position:absolute;left:0;top:.45em;width:12px;height:12px;border-radius:50%;border:1.5px solid var(--em-hi);box-shadow:0 0 8px rgba(79,224,168,.4)}
+li.x:before{border-color:var(--dim);box-shadow:none}
+
+.host{display:grid;gap:28px;align-items:center;padding:24px;background:rgba(255,255,255,.025)!important;border-color:rgba(255,255,255,.07)!important;backdrop-filter:blur(22px);-webkit-backdrop-filter:blur(22px)}
+.host:before{background:radial-gradient(80% 60% at 0 0,rgba(79,224,168,.05),transparent 60%)!important}
+@media(min-width:760px){.host{grid-template-columns:260px 1fr;padding:36px}}
+.ph{position:relative;max-width:260px}
+.ph img{display:block;width:100%;height:auto;aspect-ratio:4/5;object-fit:cover;border-radius:18px;filter:grayscale(.55) brightness(.82) contrast(1.02);opacity:.9;-webkit-mask-image:radial-gradient(120% 95% at 50% 35%,#000 55%,transparent 100%);mask-image:radial-gradient(120% 95% at 50% 35%,#000 55%,transparent 100%)}
+.ph:after{content:"";position:absolute;inset:0;border-radius:18px;background:linear-gradient(180deg,rgba(10,30,22,.18),rgba(4,7,6,.35))}
+.host h2{margin-bottom:16px}
+
+.prices{display:grid;gap:16px;margin-bottom:16px}
+@media(min-width:760px){.prices{grid-template-columns:1fr 1fr}}
+.prices .glass{padding:26px}
+.prices strong{display:block;font:500 44px var(--mono);letter-spacing:-.04em;line-height:1.1;margin:8px 0 4px;white-space:nowrap}
+.prices .hot{border-color:rgba(79,224,168,.22)}
+.badge{position:absolute;top:22px;right:22px;font:500 12.5px var(--mono);color:var(--em-hi);border:1px solid var(--line-hi);border-radius:99px;padding:5px 10px}
+.cities{display:grid;gap:16px}
+@media(min-width:760px){.cities{grid-template-columns:1fr 1fr}}
+.city{padding:26px;display:flex;flex-direction:column;gap:14px}
+.city h3{font-size:22px}
+.city .meta{font-size:14px;color:var(--mute)}
+.dots{display:flex;gap:6px}
+.dots i{width:12px;height:12px;border-radius:50%;border:1.5px solid var(--em-hi);box-shadow:0 0 6px rgba(79,224,168,.4)}
+.city .btn{width:100%}
+
+.faq{max-width:780px}
+details{border-bottom:1px solid var(--line)}
+summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;padding:20px 0;font-weight:600}
+summary::-webkit-details-marker{display:none}
+summary:after{content:"+";font:400 20px var(--mono);color:var(--em-hi);line-height:1;transition:transform .3s}
+details[open] summary:after{transform:rotate(45deg)}
+details p{padding:0 0 20px;color:var(--mute);max-width:40em}
+
+.final{text-align:center}
+.final .glow{position:absolute;left:0;right:0;top:-120px;bottom:-120px;pointer-events:none;background:radial-gradient(50% 45% at 50% 50%,rgba(31,167,122,.10),rgba(31,167,122,.04) 45%,transparent 75%)}
+.final h2{max-width:16em;margin:0 auto 14px;font-size:clamp(26px,3.4vw,36px)}
+.final p{margin-bottom:28px}
+footer{border-top:1px solid var(--line);padding:30px 0 110px;color:var(--dim);font-size:12.5px}
+footer p{max-width:52em}
+
+.mbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:15;transition:opacity .25s,transform .25s}
+.mbar .btn{width:100%}
+.mbar.off{opacity:0;transform:translateY(20px);pointer-events:none}
+@media(min-width:760px){.mbar{display:none}}
+.toast{position:fixed;left:50%;bottom:90px;transform:translateX(-50%);width:min(340px,calc(100% - 32px));background:#0b1a14;border:1px solid var(--line-hi);border-radius:14px;padding:12px 16px;text-align:center;font-size:14px;z-index:30;display:none}
+.toast.on{display:block}
+
+
+.atmo{display:grid;gap:32px;align-items:center}
+@media(min-width:860px){.atmo{grid-template-columns:1fr 360px;gap:64px}}
+.atmo h2{margin-bottom:16px}
+.atmo .stats{display:flex;gap:26px;flex-wrap:wrap;margin-top:28px}
+.atmo .stats div{border-top:1px solid var(--line-hi);padding-top:10px}
+.atmo .stats b{display:block;font-size:22px;font-weight:600}
+.atmo .stats span{font-size:12.5px;color:var(--mute)}
+.frame{position:relative;width:100%;max-width:360px;justify-self:center;aspect-ratio:9/16;border-radius:28px;overflow:hidden;border:1px solid rgba(79,224,168,.20);box-shadow:0 0 60px rgba(31,167,122,.10),0 40px 80px -30px rgba(0,0,0,.8)}
+.frame video{width:100%;height:100%;object-fit:cover;display:block}
+.frame:after{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(180deg,transparent 60%,rgba(4,7,6,.7))}
+.frame .cap{position:absolute;left:18px;bottom:16px;z-index:1;font-size:13px;color:#dfeee7}
+.revs{display:grid;gap:16px}
+@media(min-width:860px){.revs{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:859px){.revs{grid-auto-flow:column;grid-auto-columns:78%;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:8px;margin:0 -20px;padding-left:20px;padding-right:20px;scrollbar-width:none}.revs::-webkit-scrollbar{display:none}.rev{scroll-snap-align:center}}
+.rev{position:relative;aspect-ratio:9/16;border-radius:22px;overflow:hidden;border:1px solid var(--line);background:#07100c;cursor:pointer}
+.rev video{width:100%;height:100%;object-fit:cover;display:block;transition:filter .4s}
+.rev:not(.play) video{filter:brightness(.62) saturate(.8)}
+.frame video{filter:brightness(.85) saturate(.9)}
+.rev .ov{position:absolute;inset:0;display:flex;flex-direction:column;justify-content:flex-end;padding:18px;background:linear-gradient(180deg,rgba(4,7,6,0) 45%,rgba(4,7,6,.85));transition:opacity .3s}
+.rev.play .ov{opacity:0;pointer-events:none}
+.rev .pl{position:absolute;left:50%;top:50%;width:64px;height:64px;margin:-32px 0 0 -32px;border-radius:50%;display:grid;place-items:center;border:1px solid var(--line-hi);background:rgba(8,40,30,.55);backdrop-filter:blur(8px);-webkit-backdrop-filter:blur(8px);box-shadow:0 0 30px rgba(79,224,168,.35)}
+.rev .pl svg{width:20px;height:20px;margin-left:3px;fill:#dff8ec}
+.rev b{font-size:15px}
+.rev span{font-size:12.5px;color:var(--mute)}
+.swipe{font-size:12.5px;color:var(--dim);margin-top:10px}
+@media(min-width:860px){.swipe{display:none}}
+.rv{opacity:0;transform:translateY(26px);transition:opacity .8s ease,transform .8s cubic-bezier(.3,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <a class="logo" href="#top"><i></i>Cashflow. Свой ход</a>
+    <div class="links"><a href="#game">Об игре</a><a href="#cards">Карты</a><a href="#evening">Вечер</a><a href="#reviews">Отзывы</a><a href="#join">Участие</a></div>
+    <a class="btn" href="#join">Записаться</a>
+  </div>
+</nav>
+
+<header class="hero" id="top">
+  <div class="aurora"></div><div class="rays"></div>
+  <div class="wrap hero-grid">
+    <div>
+      <p class="tag">Чебоксары 12 декабря, Казань 13 декабря</p>
+      <h1>Вечер, за которым видно, как вы обращаетесь <span class="acc">с деньгами</span></h1>
+      <p class="lead">Профессия, зарплата, долги и расходы достаются вам на старте. Дальше решаете вы, а деньги в игре ненастоящие.</p>
+      <div class="cta">
+        <a class="btn" href="#join">Выбрать город <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
+        <a class="btn ghost" href="#game">Как устроена игра</a>
+      </div>
+      <div class="facts">
+        <div><b>6</b><span>мест в группе</span></div>
+        <div><b>~4 ч</b><span>игра и разбор</span></div>
+        <div><b>1 500 ₽</b><span>участие</span></div>
+      </div>
+    </div>
+
+    <div class="stage" role="img" aria-label="Игровое поле: фишка ходит по кругу крысиных бегов">
+      <div class="board">
+        <svg viewBox="0 0 400 400" aria-hidden="true">
+          <defs>
+            <linearGradient id="bd" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#0d2a20"/><stop offset="1" stop-color="#050c09"/></linearGradient>
+            <radialGradient id="ctr"><stop offset="0" stop-color="#4fe0a8" stop-opacity=".35"/><stop offset="1" stop-color="#4fe0a8" stop-opacity="0"/></radialGradient>
+          </defs>
+          <rect x="-10" y="16" width="420" height="420" rx="30" fill="#000" opacity=".55" style="filter:blur(14px)"/>
+          <rect x="4" y="4" width="392" height="392" rx="26" fill="url(#bd)" stroke="rgba(79,224,168,.35)"/>
+          <g id="ft"></g>
+          <circle cx="200" cy="200" r="150" fill="none" stroke="rgba(79,224,168,.10)"/>
+          <circle cx="200" cy="200" r="120" fill="none" stroke="rgba(79,224,168,.16)" stroke-width="30"/>
+          <g id="rr"></g>
+          <circle cx="200" cy="200" r="78" fill="url(#ctr)"/>
+          <text x="200" y="196" text-anchor="middle" fill="#ecf3ef" font-family="Manrope,sans-serif" font-size="17" font-weight="600">Крысиные бега</text>
+          <text x="200" y="216" text-anchor="middle" fill="#8fa39a" font-family="Manrope,sans-serif" font-size="11">и выход наружу</text>
+          <g id="tok" style="transform-box:view-box;transform-origin:200px 200px;transition:transform .16s ease-out">
+            <circle cx="200" cy="80" r="17" fill="#4fe0a8" opacity=".25"/>
+            <circle cx="200" cy="80" r="9" fill="#dff8ec" stroke="#4fe0a8" stroke-width="3"/>
+          </g>
+        </svg>
+      </div>
+      <div class="float glass ev"><small>Ход игрока</small><b id="evT">Зарплата</b><span id="evS">денежный поток пришёл</span></div>
+      <div class="float glass pg"><small>Пассивный доход / расходы</small><div class="bar"><i id="pgB"></i></div><b id="pgT">0%</b> <span class="mute" style="font-size:12px">до выхода из круга</span></div>
+      <div class="die glass" id="die"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    </div>
+  </div>
+</header>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>Зарплата</span><span>Малая сделка</span><span>Крупная сделка</span><span>Рынок</span><span>Мелкие траты</span><span>Кредит</span><span>Увольнение</span><span>Ребёнок</span><span>Благотворительность</span><span>Скоростная дорожка</span><span>Мечта</span>
+  <span>Зарплата</span><span>Малая сделка</span><span>Крупная сделка</span><span>Рынок</span><span>Мелкие траты</span><span>Кредит</span><span>Увольнение</span><span>Ребёнок</span><span>Благотворительность</span><span>Скоростная дорожка</span><span>Мечта</span>
+</div></div>
+
+<main>
+<section id="game">
+  <div class="wrap">
+    <div class="head rv">
+      <div><p class="tag">Об игре</p><h2>Игра Роберта Кийосаки, автора «Богатый папа, бедный папа»</h2></div>
+      <p class="mute">Свои доходы, расходы и долги вы записываете в личный бланк и меняете после каждого решения.</p>
+    </div>
+    <div class="bento">
+      <div class="glass b-a rv">
+        <h3>Два круга на одном поле</h3>
+        <p>Цель простая: доход от активов должен стать больше всех расходов.</p>
+        <div class="rings">
+          <div class="ring"><p class="n">01 · внутренний</p><h3>Крысиные бега</h3><p>Зарплата, счета, неожиданные траты и сделки.</p></div>
+          <div class="ring"><p class="n">02 · внешний</p><h3>Скоростная дорожка</h3><p>Крупные суммы, кредиты брать нельзя, впереди своя мечта.</p></div>
+        </div>
+      </div>
+      <div class="glass b-b calc rv">
+        <h3>Один вопрос до игры</h3>
+        <p>Сколько месяцев вы проживёте на накопления без зарплаты?</p>
+        <div class="gauge">
+          <svg viewBox="0 0 200 200"><defs><linearGradient id="gg"><stop offset="0" stop-color="#0f7a58"/><stop offset="1" stop-color="#7ff0c3"/></linearGradient></defs>
+            <circle cx="100" cy="100" r="80" stroke="rgba(255,255,255,.07)"/>
+            <circle class="val" id="gv" cx="100" cy="100" r="80" stroke-dasharray="502.65" stroke-dashoffset="502.65"/></svg>
+          <div><b id="m">0</b><span id="mw">месяцев</span></div>
+        </div>
+        <label for="s">Накопления <b id="sv"></b></label>
+        <input id="s" type="range" min="0" max="1000000" step="10000" value="100000">
+        <label for="e">Расходы в месяц <b id="ev"></b></label>
+        <input id="e" type="range" min="10000" max="300000" step="5000" value="60000">
+        <p class="note">Круг заполняется целиком на 12 месяцах. Цифры остаются на вашем экране.</p>
+      </div>
+      <div class="glass b-c rv">
+        <h3>Группа за одним столом</h3>
+        <p>На одном поле играют до шести человек.</p>
+        <div class="seats" id="seats"><div class="tbl"></div></div>
+      </div>
+      <div class="glass b-d rv">
+        <h3>Первая партия</h3>
+        <p class="big">1996</p>
+        <p>Год выхода игры. С тех пор в неё играют в клубах по всему миру.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rv"><div><p class="tag">Правила</p><h2>Как идёт партия</h2></div><p class="mute">Правила объясняю перед игрой, разбираться в финансах заранее не нужно.</p></div>
+    <div class="rules">
+      <div class="rule"><div class="d">01</div><h3>Получаете профессию</h3><p>Зарплата, расходы, долги и накопления уже вписаны в ваш бланк.</p></div>
+      <div class="rule"><div class="d">02</div><h3>Бросаете кубик</h3><p>Каждая клетка приносит деньги, расход или возможность.</p></div>
+      <div class="rule"><div class="d">03</div><h3>Покупаете активы</h3><p>Сделка ждёт один ход. Нужно решить, брать её или нет.</p></div>
+      <div class="rule"><div class="d">04</div><h3>Выходите из круга</h3><p>Когда доход от активов перекрыл расходы, вы на скоростной дорожке.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="cards">
+  <div class="wrap">
+    <div class="head rv"><div><p class="tag">Вытяните карту</p><h2>Шесть вещей про деньги, которые видно <span class="acc">за столом</span></h2></div><p class="mute">Нажмите на карту, чтобы перевернуть.</p></div>
+    <div class="deck">
+      <div class="fc rv"><div class="fl"><div class="in">
+        <div class="face front"><span class="k">Зарплата</span><svg viewBox="0 0 48 48"><rect x="6" y="12" width="36" height="24" rx="4"/><circle cx="24" cy="24" r="6"/></svg><div><h3>Куда уходит зарплата</h3><span class="hint">перевернуть</span></div></div>
+        <div class="face back"><b>Куда уходит зарплата</b><p>В бланке каждый расход стоит отдельной строкой, и сумма часто удивляет.</p></div>
+      </div></div></div>
+      <div class="fc rv"><div class="fl"><div class="in">
+        <div class="face front"><span class="k">Малая сделка</span><svg viewBox="0 0 48 48"><path d="M8 36V22l16-12 16 12v14z"/><path d="M19 36V26h10v10"/></svg><div><h3>Актив или долг</h3><span class="hint">перевернуть</span></div></div>
+        <div class="face back"><b>Актив или долг</b><p>Актив приносит деньги каждый месяц, платёж по кредиту их забирает.</p></div>
+      </div></div></div>
+      <div class="fc rv"><div class="fl"><div class="in">
+        <div class="face front"><span class="k">Профессия</span><svg viewBox="0 0 48 48"><path d="M6 38h36"/><path d="M12 38V26M20 38V18M28 38V22M36 38V12"/></svg><div><h3>Почему зарплаты мало</h3><span class="hint">перевернуть</span></div></div>
+        <div class="face back"><b>Почему зарплаты мало</b><p>С большим доходом часто приходят и большие расходы.</p></div>
+      </div></div></div>
+      <div class="fc rv"><div class="fl"><div class="in">
+        <div class="face front"><span class="k">Кредит</span><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M20 34V14h7a5 5 0 010 10h-10M17 29h10"/></svg><div><h3>Цена чужих денег</h3><span class="hint">перевернуть</span></div></div>
+        <div class="face back"><b>Цена чужих денег</b><p>Кредит выручает в моменте, а платить по нему приходится на каждом круге.</p></div>
+      </div></div></div>
+      <div class="fc rv"><div class="fl"><div class="in">
+        <div class="face front"><span class="k">Увольнение</span><svg viewBox="0 0 48 48"><rect x="10" y="16" width="28" height="22" rx="3"/><path d="M18 16v-4h12v4M18 27h12"/></svg><div><h3>Зачем нужен запас</h3><span class="hint">перевернуть</span></div></div>
+        <div class="face back"><b>Зачем нужен запас</b><p>На этой клетке нужно заплатить все расходы и пропустить два хода.</p></div>
+      </div></div></div>
+      <div class="fc rv"><div class="fl"><div class="in">
+        <div class="face front"><span class="k">Рынок</span><svg viewBox="0 0 48 48"><circle cx="24" cy="24" r="16"/><path d="M24 14v10l7 5"/></svg><div><h3>Как вы решаете</h3><span class="hint">перевернуть</span></div></div>
+        <div class="face back"><b>Как вы решаете</b><p>Сделка ждёт один ход. Спешка и долгие раздумья заметны сразу.</p></div>
+      </div></div></div>
+    </div>
+  </div>
+</section>
+
+<section id="evening">
+  <div class="wrap">
+    <div class="head rv"><div><p class="tag">Программа</p><h2>Путь одного вечера</h2></div><p class="mute">Около четырёх часов: знакомство, игра и разбор ваших решений.</p></div>
+    <div class="road rv">
+      <div class="plane">
+        <svg class="rd-d" viewBox="0 0 1000 440" role="img" aria-label="Программа вечера: знакомство, правила, игра, разбор">
+          <defs><filter id="blur" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="9"/></filter></defs>
+          <g id="pd"></g><g class="ms" id="msd"></g>
+        </svg>
+        <svg class="rd-m" viewBox="0 0 400 880" role="img" aria-label="Программа вечера: знакомство, правила, игра, разбор">
+          <g id="pm"></g><g class="ms" id="msm"></g>
+        </svg>
+      </div>
+      <p class="road-note">Каждый уходит с одним шагом для своих денег на ближайшую неделю</p>
+    </div>
+  </div>
+</section>
+
+<section id="live">
+  <div class="wrap atmo">
+    <div class="rv">
+      <p class="tag">Атмосфера</p>
+      <h2>Так выглядит игра вживую</h2>
+      <p class="mute" style="max-width:30em">Поле, карты сделок, бланки и шесть человек за одним столом. Через полчаса за столом уже спорят о сделках и считают свой денежный поток.</p>
+      <div class="stats"><div><b>6</b><span>игроков за столом</span></div><div><b>2</b><span>круга на поле</span></div><div><b>1</b><span>шаг с собой</span></div></div>
+    </div>
+    <div class="frame rv"><video src="media/atmo.mp4" poster="media/atmo.jpg" autoplay muted loop playsinline preload="metadata" aria-label="Видео с игры"></video><span class="cap">Игра, которую провёл Ярослав</span></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head rv"><div><p class="tag">Для кого</p><h2>Кому подойдёт эта игра</h2></div></div>
+    <div class="two">
+      <div class="glass rv"><h3>Приходите, если</h3><ul>
+        <li>деньги заканчиваются раньше месяца и непонятно, куда они уходят</li>
+        <li>хочется потренироваться в инвестициях без риска</li>
+        <li>есть кредиты и интересно увидеть, как они влияют на свободный остаток</li>
+        <li>нужен вечер с людьми, которым интересно говорить о деньгах</li></ul></div>
+      <div class="glass rv"><h3>Вы унесёте с собой</h3><ul>
+        <li>заполненный бланк своей партии</li>
+        <li>разбор своих решений от ведущего</li>
+        <li>один шаг со своими деньгами на ближайшую неделю</li></ul>
+        <h3 style="margin:22px 0 16px">Игра не поможет, если</h3><ul>
+        <li class="x">нужна готовая рекомендация, куда вложить деньги сейчас</li>
+        <li class="x">ждёте, что доход изменится после одного вечера</li></ul></div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="glass host rv">
+      <div class="ph"><img src="media/host.jpg" alt="Ярослав Фёдоров" width="360" height="450"></div>
+      <div>
+        <p class="tag">Ведущий</p>
+        <h2>Ярослав Фёдоров</h2>
+        <ul>
+          <li>консультант по личным финансам и инвестициям</li>
+          <li>работаю в команде финансовых советников, где есть наставники и общая база знаний</li>
+          <li>веду бесплатную школу финансовой грамотности с аудиторией 2 000+ человек</li>
+        </ul>
+        <p class="mute" style="margin-top:8px;max-width:32em">За столом я веду партию, помогаю считать и в конце разбираю с вами ваши решения.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="reviews">
+  <div class="wrap">
+    <div class="head rv"><div><p class="tag">Отзывы</p><h2>Что говорят после игры</h2></div><p class="mute">Записали сразу после партии, со звуком.</p></div>
+    <div class="revs" id="revs">
+      <div class="rev rv"><video src="media/review1.mp4" poster="media/review1.jpg" preload="none" playsinline></video><div class="ov"><div class="pl"><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg></div><b>Отзыв после игры</b><span>48 секунд</span></div></div>
+      <div class="rev rv"><video src="media/review2.mp4" poster="media/review2.jpg" preload="none" playsinline></video><div class="ov"><div class="pl"><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg></div><b>Отзыв после игры</b><span>1 минута 39 секунд</span></div></div>
+      <div class="rev rv"><video src="media/review3.mp4" poster="media/review3.jpg" preload="none" playsinline></video><div class="ov"><div class="pl"><svg viewBox="0 0 20 20"><path d="M5 3l12 7-12 7z"/></svg></div><b>Отзыв после игры</b><span>1 минута 25 секунд</span></div></div>
+    </div>
+    <p class="swipe">Листайте вбок, чтобы посмотреть все отзывы</p>
+  </div>
+</section>
+
+<section id="join">
+  <div class="wrap">
+    <div class="head rv"><div><p class="tag">Участие</p><h2>Выберите свой город</h2></div><p class="mute">Напишите в Telegram, и я пришлю подтверждение и способ оплаты.</p></div>
+    <div class="prices">
+      <div class="glass rv"><span class="mute">Один человек</span><strong>1 500 ₽</strong><span class="mute">за вечер</span></div>
+      <div class="glass hot rv"><span class="badge">1+1</span><span class="mute">Вдвоём</span><strong>1 000 ₽</strong><span class="mute">с каждого, вместе 2 000 ₽</span></div>
+    </div>
+    <div class="cities" id="cities"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap faq">
+    <div class="head rv" style="margin-bottom:16px"><div><p class="tag">Вопросы</p><h2>Коротко о главном</h2></div></div>
+    <details><summary>Нужно разбираться в финансах?</summary><p>Нет. Правила объясняю перед игрой и помогаю по ходу.</p></details>
+    <details><summary>Сколько людей за столом?</summary><p>До шести участников в группе.</p></details>
+    <details><summary>Играем на настоящие деньги?</summary><p>Нет, все деньги и сделки игровые.</p></details>
+    <details><summary>Это обучение инвестициям?</summary><p>Это тренировочная игра. Конкретные бумаги, вклады и объекты мы на ней не выбираем.</p></details>
+    <details><summary>Как работает 1+1?</summary><p>Записываетесь вдвоём, и участие стоит 1 000 ₽ с каждого. Каждый занимает отдельное место за столом.</p></details>
+    <details><summary>Что будет после игры?</summary><p>По желанию можно записаться на стратегическую сессию и разобрать уже настоящие цифры. Это отдельная услуга.</p></details>
+  </div>
+</section>
+
+<section class="final">
+  <div class="glow"></div>
+  <div class="wrap rv" style="position:relative">
+    <h2>Проверьте свои денежные привычки <span class="acc">на игровых деньгах</span></h2>
+    <p class="mute">Чебоксары 12 декабря, Казань 13 декабря<br>6 мест в каждой группе</p>
+    <a class="btn" href="#join">Записаться на игру</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <p>Частная игровая встреча. Название CASHFLOW зарегистрировано как товарный знак компании CASHFLOW Technologies, встреча с правообладателем не связана. Игра носит обучающий характер и не является индивидуальной инвестиционной рекомендацией. Доход не гарантируется.</p>
+  </div>
+</footer>
+
+<div class="mbar off" id="mbar"><a class="btn" href="#join">Записаться на игру</a></div>
+<div class="toast" id="toast" role="status">Ссылка для записи ещё не добавлена</div>
+
+<script>
+/* ===== ЗАПОЛНИТЬ ПЕРЕД ЗАПУСКОМ ===== */
+const TELEGRAM = 'yvrix';   // ник Ярослава в Telegram без @
+const GAMES = [
+  {city:'Чебоксары', from:'в Чебоксарах', when:'12 декабря, суббота', where:''},
+  {city:'Казань',    from:'в Казани',     when:'13 декабря, воскресенье', where:''}
+];
+/* ===================================== */
+
+const $ = id => document.getElementById(id);
+const NS = 'http://www.w3.org/2000/svg';
+const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+const rub = n => n.toLocaleString('ru-RU') + ' ₽';
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* города */
+$('cities').innerHTML = GAMES.map((g,i) => `
+  <div class="glass city rv">
+    <h3>${g.city}</h3>
+    <div class="dots"><i></i><i></i><i></i><i></i><i></i><i></i></div>
+    <p class="meta">${g.when || 'Дату сообщу при записи'}<br>${g.where || 'Адрес пришлю участникам'}</p>
+    <a class="btn" data-i="${i}" href="#join">Записаться ${g.from}</a>
+  </div>`).join('');
+$('cities').addEventListener('click', e => {
+  const a = e.target.closest('a[data-i]'); if (!a) return;
+  e.preventDefault();
+  if (!TELEGRAM) { $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 2600); return; }
+  const text = `Здравствуйте! Хочу на игру Cashflow ${GAMES[a.dataset.i].from}`;
+  window.open(`https://t.me/${TELEGRAM}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
+});
+
+/* поле: внешний круг (скоростная дорожка) */
+const ft = $('ft'), n = 10, step = 344 / n;
+const ftCols = ['rgba(79,224,168,.55)','rgba(79,224,168,.14)','rgba(255,255,255,.10)','rgba(79,224,168,.14)','rgba(223,248,236,.45)','rgba(79,224,168,.14)','rgba(79,224,168,.30)'];
+let k = 0;
+const ftCell = (x, y) => el('rect', {x: x + 3, y: y + 3, width: step - 6, height: step - 6, rx: 6, fill: ftCols[k++ % ftCols.length], stroke: 'rgba(79,224,168,.25)'}, ft);
+for (let i = 0; i < n; i++) ftCell(28 + i * step, 28 - step / 2 - 6);
+for (let i = 0; i < n; i++) ftCell(372 - step / 2 + 6 - step / 2, 28 + i * step);
+for (let i = 0; i < n; i++) ftCell(372 - (i + 1) * step, 372 - step / 2 + 6 - step / 2);
+for (let i = 0; i < n; i++) ftCell(28 - step / 2 - 6, 372 - (i + 1) * step);
+
+/* поле: крысиные бега */
+const TYPES = ['Зарплата','Возможность','Мелкие траты','Возможность','Рынок','Возможность','Благотворительность','Возможность','Зарплата','Возможность','Ребёнок','Возможность','Рынок','Возможность','Мелкие траты','Возможность','Зарплата','Возможность','Увольнение','Возможность','Рынок','Возможность','Мелкие траты','Возможность'];
+const EV = {
+  'Зарплата':['Зарплата','денежный поток пришёл', 4],
+  'Возможность':['Малая сделка','вход до 5 000, решайте за ход', 15],
+  'Мелкие траты':['Мелкие траты','незапланированная покупка', -6],
+  'Рынок':['Рынок','нашёлся покупатель на актив', 6],
+  'Благотворительность':['Благотворительность','10% дохода, зато два кубика', 0],
+  'Ребёнок':['Ребёнок','расходы выросли', -8],
+  'Увольнение':['Увольнение','заплатить расходы, пропустить ход', -12]
+};
+const COL = {'Зарплата':'#dff8ec','Возможность':'#1fa77a','Мелкие траты':'#3b4a44','Рынок':'#4fe0a8','Благотворительность':'#9fe9c9','Ребёнок':'#2b6b55','Увольнение':'#0b1511'};
+TYPES.forEach((t,i) => {
+  const a = (-90 + i * 15) * Math.PI / 180;
+  el('circle', {cx: 200 + 120 * Math.cos(a), cy: 200 + 120 * Math.sin(a), r: 9, fill: COL[t], stroke: 'rgba(79,224,168,.55)', 'stroke-width': 1}, $('rr'));
+});
+
+/* фишка, кубик, события */
+const PIPS = {1:[4],2:[0,8],3:[0,4,8],4:[0,2,6,8],5:[0,2,4,6,8],6:[0,2,3,5,6,8]};
+const pips = [...$('die').children];
+const showDie = v => pips.forEach((p,i) => p.style.opacity = PIPS[v].includes(i) ? 1 : 0);
+let pos = 0, hops = 0, prog = 12;
+function setProg(v){ prog = Math.max(0, Math.min(100, v)); $('pgB').style.width = prog + '%'; $('pgT').textContent = Math.round(prog) + '%'; }
+function land(t){
+  const [h, s, d] = EV[t];
+  $('evT').textContent = h; $('evS').textContent = s;
+  setProg(prog + d);
+  if (prog >= 100) { $('evT').textContent = 'Выход из круга'; $('evS').textContent = 'пассивный доход больше расходов'; setTimeout(() => setProg(10), 2600); }
+}
+function turn(){
+  if (document.hidden) return;
+  const v = 1 + Math.floor(Math.random() * 6);
+  const d = $('die'); d.classList.remove('roll'); void d.offsetWidth; d.classList.add('roll');
+  setTimeout(() => showDie(v), 260);
+  let i = 0;
+  const hop = () => { hops++; pos = (pos + 1) % 24; $('tok').style.transform = `rotate(${hops * 15}deg)`; if (++i < v) setTimeout(hop, 190); else land(TYPES[pos]); };
+  setTimeout(hop, 600);
+}
+showDie(3); setProg(prog);
+if (!reduce) setInterval(turn, 3200);
+
+/* места за столом */
+[[-80,-52],[0,-58],[80,-52],[-80,52],[0,58],[80,52]].forEach(([x,y]) => { const i = document.createElement('i'); i.style.left = `calc(50% + ${x}px - 11px)`; i.style.top = `calc(50% + ${y}px - 11px)`; $('seats').appendChild(i); });
+
+/* калькулятор */
+const fill = r => r.style.setProperty('--p', (r.value - r.min) / (r.max - r.min) * 100 + '%');
+function calc(){
+  const s = +$('s').value, e = +$('e').value, m = Math.floor(s / e * 10) / 10;
+  $('sv').textContent = rub(s); $('ev').textContent = rub(e);
+  $('m').textContent = m.toLocaleString('ru-RU');
+  const w = Math.floor(m), d = w % 10, h = w % 100;
+  $('mw').textContent = m % 1 ? 'месяца' : d === 1 && h !== 11 ? 'месяц' : d >= 2 && d <= 4 && (h < 12 || h > 14) ? 'месяца' : 'месяцев';
+  $('gv').style.strokeDashoffset = 502.65 * (1 - Math.min(m, 12) / 12);
+  fill($('s')); fill($('e'));
+}
+$('s').addEventListener('input', calc); $('e').addEventListener('input', calc); calc();
+
+/* отзывы: играет только один */
+const revs = [...document.querySelectorAll('.rev')];
+revs.forEach(r => {
+  const v = r.querySelector('video');
+  r.addEventListener('click', () => {
+    if (r.classList.contains('play')) return;
+    revs.forEach(o => { if (o !== r) { o.querySelector('video').pause(); } });
+    r.classList.add('play'); v.controls = true; v.play();
+  });
+  v.addEventListener('pause', () => { if (v.ended || v.currentTime === 0) { r.classList.remove('play'); v.controls = false; } });
+  v.addEventListener('play', () => revs.forEach(o => { if (o !== r) o.querySelector('video').pause(); }));
+});
+
+/* карты */
+document.querySelectorAll('.fc').forEach(c => c.addEventListener('click', () => c.classList.toggle('on')));
+
+/* дорога вечера */
+const STOPS = [['15 минут','Знакомство'],['30 минут','Правила и бланки'],['2,5 часа','Крысиные бега'],['в игре','Скоростная дорожка'],['30 минут','Разбор решений']];
+function road(g, ms, d, pts, mobile){
+  ['track2','track','dash','comet glow','comet'].forEach(c => { const p = el('path', {class: c, d}, g); if (c.startsWith('comet')) p.setAttribute('pathLength', 1000); });
+  pts.forEach(([x,y,up],i) => {
+    el('circle', {class:'o', cx:x, cy:y, r:15}, ms);
+    el('circle', {class:'c', cx:x, cy:y, r:7}, ms).style.animationDelay = (i * 0.215 * 7 - 7) + 's';
+    const ty = mobile ? y - 48 : up ? y - 70 : y + 50;
+    el('text', {class:'t', x, y: ty, 'text-anchor':'middle'}, ms).textContent = STOPS[i][0];
+    el('text', {x, y: ty + 22, 'text-anchor':'middle'}, ms).textContent = STOPS[i][1];
+  });
+}
+road($('pd'), $('msd'), 'M80 300 C180 300 180 140 280 140 C380 140 380 300 480 300 C580 300 580 140 680 140 C780 140 780 300 880 300 C925 300 945 275 952 240', [[80,300,0],[280,140,1],[480,300,0],[680,140,1],[880,300,0]], false);
+road($('pm'), $('msm'), 'M200 80 C365 80 365 260 200 260 C35 260 35 440 200 440 C365 440 365 620 200 620 C35 620 35 800 200 800', [[200,80],[200,260],[200,440],[200,620],[200,800]], true);
+
+/* типограф: неразрывный пробел после коротких слов */
+const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT, {acceptNode: t => t.parentElement.closest('script,style,svg') ? NodeFilter.FILTER_REJECT : NodeFilter.FILTER_ACCEPT});
+for (let t; (t = walker.nextNode());)
+  t.nodeValue = t.nodeValue.replace(/(?<=^|[\s«( ])(в|и|к|с|у|о|а|я|на|не|но|по|за|от|из|до|со|ко|во|же|ли|бы|то|что|как|для|без|про|или)[ \n]+/gi, '$1 ').replace(/ —/g, ' —');
+
+/* появление блоков и нижняя кнопка */
+const ro = new IntersectionObserver(l => l.forEach(x => { if (x.isIntersecting) { x.target.classList.add('in'); ro.unobserve(x.target); } }), {threshold: .12});
+document.querySelectorAll('.rv,.rule').forEach(x => ro.observe(x));
+const seen = new Set();
+const io = new IntersectionObserver(l => { l.forEach(x => x.isIntersecting ? seen.add(x.target) : seen.delete(x.target)); $('mbar').classList.toggle('off', seen.size > 0); });
+[$('top'), $('join'), document.querySelector('.final'), document.querySelector('footer')].forEach(x => io.observe(x));
+</script>
+</body>
+</html>
