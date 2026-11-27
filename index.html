@@ -20,8 +20,8 @@
   --mono:Manrope,system-ui,sans-serif;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth}
-body{font-variant-numeric:tabular-nums;background:var(--bg);color:var(--text);font:400 15px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+html{scroll-behavior:smooth;overflow-x:clip}
+body{font-variant-numeric:tabular-nums;background:var(--bg);color:var(--text);font:400 15px/1.6 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden;overflow-x:clip}
 .wrap{max-width:1120px;margin:0 auto;padding:0 20px}
 section{padding:88px 0;position:relative}
 @media(max-width:700px){section{padding:64px 0}}
@@ -48,7 +48,9 @@ p,li{text-wrap:pretty}
 nav{position:sticky;top:0;z-index:20;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);background:rgba(4,7,6,.6);border-bottom:1px solid rgba(255,255,255,.04)}
 nav .wrap{display:flex;justify-content:space-between;align-items:center;height:64px;gap:12px}
 .logo{display:flex;align-items:center;gap:10px;font-weight:600;white-space:nowrap;color:inherit;text-decoration:none}
-.logo i{width:26px;height:26px;border-radius:50%;border:1.5px solid var(--em-hi);box-shadow:0 0 14px rgba(79,224,168,.5),inset 0 0 8px rgba(79,224,168,.4);position:relative}
+.lt{display:flex;flex-direction:column;line-height:1.15}
+.lt small{font-size:11.5px;font-weight:500;color:var(--mute);margin-top:2px}
+.logo i{flex:none;width:26px;height:26px;border-radius:50%;border:1.5px solid var(--em-hi);box-shadow:0 0 14px rgba(79,224,168,.5),inset 0 0 8px rgba(79,224,168,.4);position:relative}
 .logo i:after{content:"";position:absolute;inset:6px;border-radius:50%;background:var(--em-hi)}
 .links{display:none;gap:26px;font-size:14px}
 .links a{color:var(--mute);text-decoration:none}.links a:hover{color:var(--text)}
@@ -64,10 +66,11 @@ nav .btn{min-height:40px;padding:0 18px;font-size:14px}
 .hero h1{margin-bottom:20px}
 .hero .lead{color:var(--mute);max-width:30em;margin-bottom:26px}
 .cta{display:flex;flex-wrap:wrap;gap:12px;margin-bottom:34px}
-.facts{display:flex;gap:26px;flex-wrap:wrap}
+.facts{display:flex;gap:22px;flex-wrap:wrap}
 .facts b{display:block;font:500 24px var(--mono);letter-spacing:-.02em;white-space:nowrap}
 .facts span{font-size:12.5px;color:var(--mute)}
-.facts div{border-top:1px solid var(--line-hi);padding-top:10px;min-width:84px}
+.facts div{border-top:1px solid var(--line-hi);padding-top:10px;flex:1 1 0;min-width:0;max-width:170px}
+.facts span{display:block;line-height:1.4;margin-top:4px}
 
 .stage{position:relative;height:460px;perspective:1100px}
 @media(max-width:600px){.stage{height:370px}}
@@ -266,7 +269,7 @@ footer p{max-width:52em}
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top"><i></i>Денежный ход</a>
+    <a class="logo" href="#top"><i></i><span class="lt">Денежный ход<small>игра Cashflow</small></span></a>
     <div class="links"><a href="#game">Об игре</a><a href="#cards">Карты</a><a href="#evening">Вечер</a><a href="#reviews">Отзывы</a><a href="#join">Участие</a></div>
     <a class="btn" href="#join">Записаться</a>
   </div>
@@ -284,9 +287,9 @@ footer p{max-width:52em}
         <a class="btn ghost" href="#game">Как устроена игра</a>
       </div>
       <div class="facts">
-        <div><b>6</b><span>мест в группе</span></div>
-        <div><b>~4 ч</b><span>игра и разбор</span></div>
-        <div><b>1 500 ₽</b><span>участие</span></div>
+        <div><b>0 ₽</b><span>риска, деньги игровые</span></div>
+        <div><b>2 круга</b><span>от зарплаты к активам</span></div>
+        <div><b>1 шаг</b><span>для своих денег с собой</span></div>
       </div>
     </div>
 
