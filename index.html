@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <meta name="theme-color" content="#040706">
-<title>Cashflow. Свой ход — игра в Чебоксарах и Казани</title>
+<title>Денежный ход · игра Cashflow в Чебоксарах и Казани</title>
 <meta name="description" content="Настольная игра о личных деньгах в группе до шести человек. Чебоксары и Казань, участие 1 500 ₽.">
-<meta property="og:title" content="Cashflow. Свой ход">
+<meta property="og:title" content="Денежный ход · игра Cashflow">
 <meta property="og:description" content="Игра о личных деньгах. Чебоксары и Казань, 6 мест в группе.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -266,7 +266,7 @@ footer p{max-width:52em}
 
 <nav>
   <div class="wrap">
-    <a class="logo" href="#top"><i></i>Cashflow. Свой ход</a>
+    <a class="logo" href="#top"><i></i>Денежный ход</a>
     <div class="links"><a href="#game">Об игре</a><a href="#cards">Карты</a><a href="#evening">Вечер</a><a href="#reviews">Отзывы</a><a href="#join">Участие</a></div>
     <a class="btn" href="#join">Записаться</a>
   </div>
@@ -276,9 +276,9 @@ footer p{max-width:52em}
   <div class="aurora"></div><div class="rays"></div>
   <div class="wrap hero-grid">
     <div>
-      <p class="tag">Чебоксары 12 декабря, Казань 13 декабря</p>
+      <p class="tag">Игра Роберта Кийосаки за живым столом</p>
       <h1>Вечер, за которым видно, как вы обращаетесь <span class="acc">с деньгами</span></h1>
-      <p class="lead">Профессия, зарплата, долги и расходы достаются вам на старте. Дальше решаете вы, а деньги в игре ненастоящие.</p>
+      <p class="lead">Четыре часа, шесть игроков и одна цель: дойти до дня, когда активы платят за вашу жизнь больше, чем работа.</p>
       <div class="cta">
         <a class="btn" href="#join">Выбрать город <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6"><path d="M3 8h10M9 4l4 4-4 4"/></svg></a>
         <a class="btn ghost" href="#game">Как устроена игра</a>
@@ -569,7 +569,7 @@ $('cities').addEventListener('click', e => {
   const a = e.target.closest('a[data-i]'); if (!a) return;
   e.preventDefault();
   if (!TELEGRAM) { $('toast').classList.add('on'); setTimeout(() => $('toast').classList.remove('on'), 2600); return; }
-  const text = `Здравствуйте! Хочу на игру Cashflow ${GAMES[a.dataset.i].from}`;
+  const text = `Здравствуйте! Хочу на «Денежный ход» ${GAMES[a.dataset.i].from}`;
   window.open(`https://t.me/${TELEGRAM}?text=${encodeURIComponent(text)}`, '_blank', 'noopener');
 });
 
